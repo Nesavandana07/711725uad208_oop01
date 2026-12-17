@@ -1,6 +1,5 @@
-
 class Book:
-    def __init__(self, title, author, copies=1):
+    def __init__(self, title, author, copies):
         self.title = title
         self.author = author
         self._copies = copies
@@ -19,9 +18,12 @@ class Book:
         self._copies += 1
 
     def describe(self):
-        return f"{self.title} by {self.author} ({self.available} available)"
+        count = self.available
+        label = "available"
+        return f"{self.title} by {self.author} ({count} {label})"
 
     @classmethod
     def from_line(cls, line):
         title, author, copies = line.split(";")
         return cls(title, author, int(copies))
+
